@@ -1,38 +1,50 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>翼設計ツール</title>
-<meta name="description" content="翼データ自動生成ソフトとDXF Checkerへの入口です。">
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ソフト一覧 | TOKUTORI</title>
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="tools.js"></script>
+<script defer src="portal.js"></script>
 </head>
 <body>
+<header>
+  <strong>TOKUTORI</strong>
+  <h1>ソフト一覧</h1>
+  <button id="theme" aria-label="ライトモード" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg>
+  </button>
+</header>
 <main>
-  <h1>翼設計ツール</h1>
-  <div class="cards">
-    <a class="card" href="https://tokutori.github.io/Wing_Data_Generator_As_DXF/">
-      <svg viewBox="0 0 240 90" role="img" aria-label="翼型の線画" focusable="false">
-        <path d="M10 58 C45 30, 95 16, 150 24 C190 30, 218 42, 230 50 C195 56, 120 62, 70 62 C42 62, 20 61, 10 58 Z" fill="none" stroke="#165bc2" stroke-width="2.5"/>
-        <path d="M10 58 C70 50, 160 48, 230 50" fill="none" stroke="#165bc2" stroke-width="1.2" stroke-dasharray="5 4" opacity="0.55"/>
-        <line x1="55" y1="38" x2="55" y2="62" stroke="#165bc2" stroke-width="1.2" opacity="0.55"/>
-        <line x1="110" y1="26" x2="110" y2="61" stroke="#165bc2" stroke-width="1.2" opacity="0.55"/>
-        <line x1="165" y1="30" x2="165" y2="57" stroke="#165bc2" stroke-width="1.2" opacity="0.55"/>
-      </svg>
-      <h2>翼データ自動生成ソフト</h2>
-      <p>CSV・JSON・DATから翼リブや板取りのDXFを生成します。</p>
-      <span class="action">DXFを生成する →</span>
-    </a>
-    <a class="card" href="https://tokutori.github.io/DXF_Checker/">
-      <svg viewBox="0 0 240 90" role="img" aria-label="重ねた2つの輪郭" focusable="false">
-        <path d="M28 66 C55 34, 105 20, 152 27 C185 32, 205 42, 214 48 C182 54, 112 59, 70 59 C50 59, 35 64, 28 66 Z" fill="none" stroke="#165bc2" stroke-width="2.5"/>
-        <path d="M34 74 C62 44, 112 31, 156 37 C186 41, 204 50, 212 55 C180 61, 114 66, 74 66 C56 66, 42 71, 34 74 Z" fill="none" stroke="#c2410c" stroke-width="2.2"/>
-      </svg>
-      <h2>DXF Checker</h2>
-      <p>2つのDXFをプレビューし、図面の違いを確認します。</p>
-      <span class="action">DXFを比較する →</span>
-    </a>
+  <div class="toolbar">
+    <label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+    <input type="search" placeholder="ソフト名・機能で検索" aria-label="ソフト名・機能で検索"></label>
+    <select aria-label="分野"><option value="">すべての分野</option></select>
+    <output></output>
+    <button id="refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10a9 9 0 1 0-1 7M21 3v7h-7"/></svg>更新を確認</button>
   </div>
+  <div id="list"></div>
+  <p id="empty" hidden>該当するソフトがありません。<button>絞り込みを解除</button></p>
+  <footer><span>配布版は GitHub Releases の最新リリースです。</span><span id="status" role="status"></span></footer>
+  <noscript>一覧の表示には JavaScript が必要です。<a href="https://tokutori.github.io/Wing_Data_Generator_As_DXF/">翼データ自動生成ソフト</a> ・ <a href="https://tokutori.github.io/DXF_Checker/">DXF Checker</a></noscript>
 </main>
+<template>
+  <article>
+    <div class="heading">
+      <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path class="generate" d="M14 2H5v20h14V7l-5-5Zm0 0v6h5M9 15h6m-3-3v6"/>
+        <path class="compare" d="M9 4H3v16h6M15 4h6v16h-6M12 2v4m0 4v4m0 4v4"/>
+      </svg>
+      <h2></h2><small></small>
+    </div>
+    <p></p>
+    <dl>
+      <div><dt>Web 版</dt><dd class="web"></dd><dd class="date"></dd></div>
+      <div><dt>配布版</dt><dd><a class="release"></a></dd><dd class="date"></dd></div>
+    </dl>
+    <nav><a class="guide">使い方</a><a class="repo">GitHub</a><a class="launch">Web 版を開く →</a></nav>
+  </article>
+</template>
 </body>
 </html>
